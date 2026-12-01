@@ -72,7 +72,7 @@ export function validateInterval(
   if (exceedsMaxDuration(duration)) {
     return {
       ok: false,
-      reason: `Bookings may not exceed ${MAX_BOOKING_MINUTES} minutes. This request is ${duration} minutes.`,
+      reason: `Bookings can be at most ${MAX_BOOKING_MINUTES} minutes long. Your request is ${duration} minutes.`,
     };
   }
   return { ok: true, start, end };
