@@ -220,7 +220,9 @@ describe('AC1 / AC2 — Valid time and 120-minute maximum (edge cases)', () => {
     });
     const res = checkAvailability(rooms, p);
     expect(res.decision).toBe('unavailable');
-    expect(res.reason).toContain(`may not exceed ${MAX_BOOKING_MINUTES} minutes`);
+    expect(res.reason).toBe(
+      `Bookings can be at most ${MAX_BOOKING_MINUTES} minutes long. Your request is ${MAX_BOOKING_MINUTES + 10} minutes.`
+    );
   });
 
   it(`accepts a duration exactly equal to the ${MAX_BOOKING_MINUTES}-minute limit`, () => {
